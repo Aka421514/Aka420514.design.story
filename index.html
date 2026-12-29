@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Story // 蒸氣設計物語</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+  <!-- 外部樣式表 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 自適應主舞台 -->
+  <div id="app-stage">
+
+    <!-- 背景裝飾黃銅齒輪 -->
+    <svg class="absolute -left-10 -bottom-10 w-44 h-44 opacity-15 pointer-events-none z-0" viewBox="0 0 100 100">
+      <g class="gear-cw" fill="#3D3124">
+        <circle cx="50" cy="50" r="32" fill="none" stroke="#3D3124" stroke-width="10" stroke-dasharray="11 6"/>
+        <circle cx="50" cy="50" r="20" fill="none" stroke="#3D3124" stroke-width="4"/>
+        <path d="M50 18 V82 M18 50 H82 M27 27 L73 73 M73 27 L27 73" stroke="#3D3124" stroke-width="4"/>
+      </g>
+    </svg>
+    <svg class="absolute -right-8 top-16 w-36 h-36 opacity-15 pointer-events-none z-0" viewBox="0 0 100 100">
+      <g class="gear-ccw" fill="#B38B4D">
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#B38B4D" stroke-width="9" stroke-dasharray="10 6"/>
+        <circle cx="50" cy="50" r="14" fill="none" stroke="#B38B4D" stroke-width="4"/>
+      </g>
+    </svg>
+
+    <!-- 頂部維多利亞黃銅導覽與儀表列 (支援自動換行) -->
+    <header class="bg-[#D6C9B0] border-b-2 border-[#3D3124] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 z-20 shrink-0">
+      <!-- 標題與畫廊階級 -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-full bg-[#B38B4D] border-2 border-[#3D3124] flex items-center justify-center shadow-inner">
+          <svg class="w-6 h-6 gear-cw" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-cinzel font-black text-base lg:text-lg tracking-wider text-[#3D3124] leading-none">
+              DESIGN STORY
+            </h1>
+            <span class="text-[10px] font-serif-tc font-bold px-1.5 py-0.5 rounded bg-[#527A70] text-[#FAF6EF]">
+              蒸氣設計物語
+            </span>
+          </div>
+          <div id="gallery-rank-label" class="text-[11px] font-bold text-[#5C4934] mt-0.5 leading-none">
+            階級 I・破舊小巷畫攤
+          </div>
+        </div>
+      </div>
+
+      <!-- 五大功能導覽分頁 (已移除 00 霧都地圖) -->
+      <nav class="flex flex-wrap items-center gap-1 lg:gap-1.5">
+        <button onclick="switchTab('museum')" id="tab-museum" class="nav-tab steam-btn btn-parchment h-8 px-2.5 lg:px-3 text-xs font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap">
+          <span>01</span><span>美術館</span>
+        </button>
+        <button onclick="switchTab('studio')" id="tab-studio" class="nav-tab active steam-btn btn-parchment h-8 px-2.5 lg:px-3 text-xs font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap">
+          <span>02</span><span>街頭招攬</span>
+        </button>
+        <button onclick="switchTab('gallery')" id="tab-gallery" class="nav-tab steam-btn btn-parchment h-8 px-2.5 lg:px-3 text-xs font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap">
+          <span>03</span><span>畫廊布置</span>
+        </button>
+        <button onclick="switchTab('shop')" id="tab-shop" class="nav-tab steam-btn btn-parchment h-8 px-2.5 lg:px-3 text-xs font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap">
+          <span>04</span><span>齒輪商會</span>
+        </button>
+        <button onclick="switchTab('backpack')" id="tab-backpack" class="nav-tab steam-btn btn-parchment h-8 px-2.5 lg:px-3 text-xs font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap">
+          <span>05</span><span>藏品圖鑑</span>
+        </button>
+      </nav>
+
+      <!-- 右側：黃銅數值儀表 -->
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div class="bg-[#E0D5BE] border border-[#3D3124] rounded-md px-2 py-0.5 flex items-center gap-1" title="持有銀幣／金幣">
+          <span class="text-xs">🪙</span>
+          <span id="hud-money" class="font-mono-brass font-bold text-xs text-[#3D3124]">$130</span>
+        </div>
+        <div class="bg-[#E0D5BE] border border-[#3D3124] rounded-md px-2 py-0.5 flex items-center gap-1" title="畫廊聲望">
+          <span class="text-xs">🎖️</span>
+          <span id="hud-rep" class="font-mono-brass font-bold text-xs text-[#A65341]">80/100</span>
+        </div>
+        <div class="bg-[#E0D5BE] border border-[#3D3124] rounded-md px-2 py-0.5 flex items-center gap-1" title="畫筆耐久度">
+          <span class="text-xs">🖌️</span>
+          <span id="hud-brush" class="font-mono-brass font-bold text-xs text-[#527A70]">10/10</span>
+        </div>
+        <div class="bg-[#E0D5BE] border border-[#3D3124] rounded-md px-2 py-0.5 flex items-center gap-1" title="空白畫布庫存">
+          <span class="text-xs">🖼️</span>
+          <span id="hud-canvas" class="font-mono-brass font-bold text-xs text-[#5A7285]">3張</span>
+        </div>
+        <button onclick="openModal('tutorial-modal')" class="steam-btn btn-parchment px-2 py-1 text-xs font-bold" title="工坊指南">
+          ？
+        </button>
+        <button id="bgm-toggle" onclick="toggleAudio()" class="steam-btn btn-brass px-2 py-1 text-xs font-bold flex items-center gap-1" title="開啟/關閉沙龍爵士八音盒">
+          <span id="bgm-icon">🔇</span><span class="hidden sm:inline">爵士</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主內容區 (可彈性捲動，確保非全螢幕也能完整顯示) -->
+    <main id="main-view" class="flex-1 w-full p-3 lg:p-4 overflow-y-auto relative z-10">
+      <!-- 動態渲染 -->
+    </main>
+
+    <!-- 浮動 Toast 提示區 -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-1.5 pointer-events-none"></div>
+
+    <!-- 彈窗：卡牌詳細資訊 -->
+    <div id="card-detail-modal" onclick="if(event.target === this) closeModal('card-detail-modal')" class="hidden fixed inset-0 bg-[#2D261E]/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+      <div class="steam-panel max-w-lg w-full p-5 relative" onclick="event.stopPropagation()">
+        <div id="card-detail-content"></div>
+      </div>
+    </div>
+
+    <!-- 彈窗：新手工坊指南 -->
+    <div id="tutorial-modal" class="hidden fixed inset-0 bg-[#2D261E]/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+      <div class="steam-panel max-w-lg w-full p-5">
+        <div class="flex items-center justify-between border-b-2 border-[#B38B4D] pb-2 mb-3">
+          <h2 class="font-serif-tc font-black text-lg text-[#3D3124]">⚙ 蒸氣設計物語・沙龍經營手冊</h2>
+          <button onclick="closeModal('tutorial-modal')" class="text-sm font-bold text-[#5C4934] hover:text-[#A65341]">✕</button>
+        </div>
+        <p class="text-xs text-[#3D3124] mb-3 leading-relaxed">
+          在霧都商業街的蒸氣濃霧中，畫廊老闆必須主動出擊！先上街物色並說服客人簽下委託，再透過對話推敲出他們真正喜愛的設計史流派與畫作技法！
+        </p>
+        <div class="bg-[#CFC1A5] border border-[#5C4934] rounded-lg p-3 space-y-2 text-xs text-[#3D3124] mb-4">
+          <div class="flex items-start gap-2">
+            <span class="font-bold text-[#A65341]">01</span>
+            <span><strong>美術館：</strong>欣賞常設設計史與藝術史展覽，點擊展品閱讀流派背景。</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="font-bold text-[#527A70]">02</span>
+            <span><strong>街頭招攬：</strong>觀察街上行人的線索暗語，選擇合適的話術說服簽約賺取賞金與聲望。</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="font-bold text-[#B38B4D]">03</span>
+            <span><strong>畫廊布置 & 04 齒輪商會：</strong>在畫廊懸掛作品收租升級階級，並到商會補充畫布、保養畫筆與解鎖大師卡。</span>
+          </div>
+        </div>
+        <button onclick="startGameWithAudio()" class="w-full steam-btn btn-brass py-2.5 font-serif-tc font-black text-sm">
+          🔔 踏入霧都沙龍・開啟爵士八音盒 🎷
+        </button>
+      </div>
+    </div>
+
+    <!-- 彈窗：交稿結算與顧客賞畫講評 -->
+    <div id="ai-review-modal" class="hidden fixed inset-0 bg-[#2D261E]/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+      <div class="steam-panel max-w-lg w-full p-5">
+        <div id="ai-review-content"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 外部腳本 -->
+  <script src="main.js"></script>
+</body>
+</html>
